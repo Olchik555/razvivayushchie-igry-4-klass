@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Природные зоны России — Викторина 4 класс</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .container {
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+  }
+  .signature {
+    position: absolute;
+    bottom: 12px;
+    right: 18px;
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+    font-weight: bold;
+  }
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #7f8c8d;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+  .progress-bar {
+    height: 14px;
+    background: #ecf0f1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f39c12, #e74c3c, #9b59b6);
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 10px;
+  }
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #34495e;
+  }
+  .question {
+    background: #f8f9fa;
+    border-left: 6px solid #e74c3c;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 22px;
+    min-height: 80px;
+    line-height: 1.4;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .option-btn {
+    background: #fff;
+    border: 3px solid #3498db;
+    color: #2c3e50;
+    padding: 16px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: bold;
+    text-align: left;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #3498db;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(52,152,219,0.4);
+  }
+  .option-btn.correct {
+    background: #2ecc71 !important;
+    border-color: #27ae60 !important;
+    color: #fff !important;
+    animation: pulse 0.5s;
+  }
+  .option-btn.wrong {
+    background: #e74c3c !important;
+    border-color: #c0392b !important;
+    color: #fff !important;
+    animation: shake 0.4s;
+  }
+  .option-btn:disabled { cursor: not-allowed; opacity: 0.85; }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .feedback {
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    min-height: 26px;
+    margin-bottom: 12px;
+    color: #27ae60;
+  }
+  .next-btn {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: #fff;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    align-self: center;
+    box-shadow: 0 6px 15px rgba(243,156,18,0.4);
+    transition: all 0.2s;
+    display: none;
+  }
+  .next-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(243,156,18,0.6);
+  }
+  .start-screen, .end-screen {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    gap: 20px;
+  }
+  .start-btn {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+    color: #fff;
+    border: none;
+    padding: 18px 50px;
+    border-radius: 40px;
+    font-size: 22px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(155,89,182,0.5);
+    transition: all 0.25s;
+  }
+  .start-btn:hover {
+    transform: scale(1.08) rotate(-2deg);
+  }
+  .emoji-big { font-size: 70px; animation: bounce 1.5s infinite; }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .result-text { font-size: 24px; color: #2c3e50; font-weight: bold; }
+  .confetti {
+    position: fixed;
+    width: 12px; height: 12px;
+    top: -20px;
+    animation: fall linear forwards;
+    z-index: 999;
+    border-radius: 2px;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+  .hide { display: none !important; }
+  @media (max-width: 600px) {
+    .options { grid-template-columns: 1fr; }
+    h1 { font-size: 20px; }
+    .question { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- СТАРТОВЫЙ ЭКРАН -->
+  <div id="startScreen" class="start-screen">
+    <div class="emoji-big">🌍</div>
+    <h1>Природные зоны России</h1>
+    <p class="subtitle">Викторина для 4 класса • 15 заданий</p>
+    <button class="start-btn" onclick="startGame()">🚀 Начать игру</button>
+  </div>
+
+  <!-- ИГРОВОЙ ЭКРАН -->
+  <div id="gameScreen" class="hide" style="display:flex;flex-direction:column;flex:1;">
+    <h1>🌲 Природные зоны России 🌲</h1>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="stats">
+      <span>Вопрос: <span id="qNum">1</span> / 15</span>
+      <span>✅ Правильно: <span id="score">0</span></span>
+    </div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Далее ➡️</button>
+    <div class="signature">Неделько О.А.</div>
+  </div>
+
+  <!-- ФИНАЛЬНЫЙ ЭКРАН -->
+  <div id="endScreen" class="end-screen hide">
+    <div class="emoji-big" id="endEmoji">🏆</div>
+    <div class="result-text" id="resultText"></div>
+    <p class="subtitle" id="resultSubtitle"></p>
+    <button class="start-btn" onclick="restartGame()">🔄 Играть снова</button>
+    <div class="signature">Неделько О.А.</div>
+  </div>
+</div>
+
+<script>
+/* ================== ВОПРОСЫ ================== */
+const questions = [
+  {
+    q: "В какой природной зоне России круглый год очень холодно, а снег и лёд почти не тают?",
+    options: ["Тайга", "Арктические пустыни", "Степи", "Смешанные леса"],
+    correct: 1,
+    hint: "Правильно! В Арктике очень холодно, там живут белые медведи и моржи."
+  },
+  {
+    q: "Какое дерево является главным символом тайги?",
+    options: ["Берёза", "Дуб", "Ель", "Клён"],
+    correct: 2,
+    hint: "Верно! Тайга — это хвойные леса, и ель — одно из главных деревьев тайги."
+  },
+  {
+    q: "В какой зоне растут ковыль и типчак, а почвы очень плодородные?",
+    options: ["Тундра", "Пустыня", "Степь", "Арктика"],
+    correct: 2,
+    hint: "Правильно! Степь — это царство трав, а чернозёмные почвы степи очень плодородны."
+  },
+  {
+    q: "Какое животное НЕ живёт в тундре?",
+    options: ["Северный олень", "Песец", "Лемминг", "Верблюд"],
+    correct: 3,
+    hint: "Верно! Верблюд — житель пустыни, а не тундры."
+  },
+  {
+    q: "Как называется зона, где растут карликовые деревья, мхи и лишайники, а земля летом оттаивает лишь сверху?",
+    options: ["Тундра", "Тайга", "Степь", "Субтропики"],
+    correct: 0,
+    hint: "Правильно! В тундре многолетняя мерзлота, и летом оттаивает только верхний слой."
+  },
+  {
+    q: "В какой природной зоне России растут пальмы, магнолии и живут дельфины?",
+    options: ["Пустыня", "Субтропики (Черноморское побережье)", "Тайга", "Степь"],
+    correct: 1,
+    hint: "Верно! Субтропики — это тёплое побережье Чёрного моря."
+  },
+  {
+    q: "Какое животное является «хозяином» тайги?",
+    options: ["Бурый медведь", "Белый медведь", "Верблюд", "Сайгак"],
+    correct: 0,
+    hint: "Правильно! Бурый медведь — типичный житель тайги."
+  },
+  {
+    q: "Выбери «четвёртый лишний» — животное, которое НЕ живёт в пустыне:",
+    options: ["Верблюд", "Ящерица", "Тушканчик", "Белый медведь"],
+    correct: 3,
+    hint: "Верно! Белый медведь живёт в Арктике, а не в пустыне."
+  },
+  {
+    q: "Что такое «многолетняя мерзлота»?",
+    options: ["Слой почвы, который никогда не оттаивает", "Ледник в горах", "Замёрзшее озеро", "Снег в лесу"],
+    correct: 0,
+    hint: "Правильно! Это слой земли, который остаётся мёрзлым круглый год."
+  },
+  {
+    q: "В какой природной зоне растут дуб, клён, липа и ясень?",
+    options: ["Тайга", "Широколиственные леса", "Тундра", "Пустыня"],
+    correct: 1,
+    hint: "Верно! Это широколиственные леса — там растут деревья с широкими листьями."
+  },
+  {
+    q: "Какое растение является «лишним» для зоны степей?",
+    options: ["Ковыль", "Типчак", "Мятлик", "Морошка"],
+    correct: 3,
+    hint: "Правильно! Морошка — жительница тундры, а не степи."
+  },
+  {
+    q: "Какое животное занесено в Красную книгу и живёт в зоне пустынь?",
+    options: ["Сайгак", "Джейран", "Лось", "Белка"],
+    correct: 1,
+    hint: "Верно! Джейран — редкое животное пустынь, занесён в Красную книгу."
+  },
+  {
+    q: "Что такое «полярная ночь»?",
+    options: ["Ночь, которая длится несколько месяцев", "Очень тёмная ночь зимой", "Ночь в лесу", "Ночь на море"],
+    correct: 0,
+    hint: "Правильно! За полярным кругом зимой солнце не поднимается над горизонтом несколько месяцев."
+  },
+  {
+    q: "В какой природной зоне России находятся самые плодородные почвы — чернозёмы?",
+    options: ["Тундра", "Тайга", "Степь", "Арктика"],
+    correct: 2,
+    hint: "Верно! Чернозём — главное богатство степи."
+  },
+  {
+    q: "Какая природная зона занимает самую большую площадь в России?",
+    options: ["Тундра", "Тайга", "Степь", "Пустыня"],
+    correct: 1,
+    hint: "Правильно! Тайга — самая большая природная зона России."
+  }
+];
+
+/* ================== ЛОГИКА ИГРЫ ================== */
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+const startScreen = document.getElementById('startScreen');
+const gameScreen = document.getElementById('gameScreen');
+const endScreen = document.getElementById('endScreen');
+const questionText = document.getElementById('questionText');
+const optionsBox = document.getElementById('optionsBox');
+const feedback = document.getElementById('feedback');
+const nextBtn = document.getElementById('nextBtn');
+const progressFill = document.getElementById('progressFill');
+const qNumEl = document.getElementById('qNum');
+const scoreEl = document.getElementById('score');
+
+function startGame() {
+  currentQ = 0;
+  score = 0;
+  startScreen.classList.add('hide');
+  endScreen.classList.add('hide');
+  gameScreen.classList.remove('hide');
+  gameScreen.style.display = 'flex';
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  feedback.textContent = '';
+  nextBtn.style.display = 'none';
+  const q = questions[currentQ];
+  qNumEl.textContent = currentQ + 1;
+  scoreEl.textContent = score;
+  progressFill.style.width = ((currentQ) / questions.length * 100) + '%';
+  questionText.textContent = q.q;
+  optionsBox.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(i, btn);
+    optionsBox.appendChild(btn);
+  });
+}
+
+function checkAnswer(index, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const allBtns = optionsBox.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (index === q.correct) {
+    btn.classList.add('correct');
+    score++;
+    scoreEl.textContent = score;
+    feedback.style.color = '#27ae60';
+    feedback.textContent = '🎉 ' + q.hint;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.correct].classList.add('correct');
+    feedback.style.color = '#e74c3c';
+    feedback.textContent = '❌ ' + q.hint;
+  }
+  nextBtn.style.display = 'block';
+  progressFill.style.width = ((currentQ + 1) / questions.length * 100) + '%';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ < questions.length) {
+    loadQuestion();
+  } else {
+    showEnd();
+  }
+}
+
+function showEnd() {
+  gameScreen.classList.add('hide');
+  endScreen.classList.remove('hide');
+  const endEmoji = document.getElementById('endEmoji');
+  const resultText = document.getElementById('resultText');
+  const resultSubtitle = document.getElementById('resultSubtitle');
+
+  let emoji, text, sub;
+  if (score === 15) {
+    emoji = '🏆'; text = 'Превосходно! 15 из 15!';
+    sub = 'Ты настоящий знаток природных зон России!';
+  } else if (score >= 12) {
+    emoji = '🌟'; text = `Отлично! ${score} из 15!`;
+    sub = 'Ты очень хорошо знаешь природу нашей страны!';
+  } else if (score >= 8) {
+    emoji = '👍'; text = `Хорошо! ${score} из 15!`;
+    sub = 'Неплохой результат! Можно ещё повторить тему.';
+  } else {
+    emoji = '📚'; text = `Твой результат: ${score} из 15`;
+    sub = 'Не расстраивайся! Повтори природные зоны и попробуй снова.';
+  }
+  endEmoji.textContent = emoji;
+  resultText.textContent = text;
+  resultSubtitle.textContent = sub;
+
+  if (score >= 12) launchConfetti();
+}
+
+function restartGame() {
+  endScreen.classList.add('hide');
+  startGame();
+}
+
+/* ================== КОНФЕТТИ ================== */
+function launchConfetti() {
+  const colors = ['#e74c3c','#f39c12','#f1c40f','#2ecc71','#3498db','#9b59b6','#e67e22'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    c.style.animationDelay = (Math.random() * 0.5) + 's';
+    c.style.width = (8 + Math.random() * 10) + 'px';
+    c.style.height = c.style.width;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+</script>
+</body>
+</html>
