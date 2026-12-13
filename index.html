@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Развивающие игры 4 класс</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,system-ui,sans-serif;background:linear-gradient(145deg,#f9f3e8 0%,#ffe9d6 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;position:relative;color:#2d3e50}
+.app-container{width:100%;max-width:800px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:48px;box-shadow:0 20px 40px rgba(0,0,0,.15),0 8px 20px rgba(0,0,0,.1);padding:24px 20px 30px;position:relative;border:2px solid #ffffff90}
+.signature{position:fixed;bottom:10px;right:14px;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);padding:6px 16px;border-radius:40px;font-weight:500;font-size:.9rem;color:#3a4e62;box-shadow:0 4px 12px rgba(0,0,0,.08);z-index:1000;pointer-events:none;border:1px solid #ffffffb0;letter-spacing:.3px}
+h1,h2,h3{font-weight:600;line-height:1.3}
+h2{font-size:1.8rem;margin-bottom:16px;color:#1e3b4f;text-align:center}
+.screen{display:none;flex-direction:column;gap:20px;animation:fade .3s ease}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.btn{border:none;background:#ffffffd9;border-radius:60px;padding:14px 24px;font-size:1.2rem;font-weight:600;color:#1e3b4f;box-shadow:0 6px 0 #c9b6a2,0 8px 18px rgba(0,0,0,.1);cursor:pointer;transition:.1s ease;border:1px solid #ffffffb0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2;touch-action:manipulation;user-select:none}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c9b6a2,0 6px 14px rgba(0,0,0,.1)}
+.btn-primary{background:#ffb882;color:#2d2a22;box-shadow:0 6px 0 #d18d4a,0 8px 18px rgba(0,0,0,.1);border:1px solid #ffdbb5}
+.btn-success{background:#b1d8b7;box-shadow:0 6px 0 #7fa883}
+.btn-secondary{background:#cbdae6;box-shadow:0 6px 0 #99aebd}
+.btn-menu{background:#ffd9b0;box-shadow:0 6px 0 #c29a6b;font-size:1.3rem;padding:18px 12px;width:100%;justify-content:flex-start;padding-left:28px;gap:16px}
+.btn-icon{font-size:1.8rem;filter:drop-shadow(0 2px 2px rgba(0,0,0,.1))}
+.nav-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+.nav-row .btn{flex:1 1 120px;padding:12px;font-size:1rem}
+.game-area{background:#ffffffb0;border-radius:36px;padding:20px 16px;box-shadow:inset 0 2px 8px #00000008,0 8px 16px #0000000d;border:1px solid #ffffffd0;min-height:260px;display:flex;flex-direction:column;gap:16px}
+.question-text{font-size:1.5rem;font-weight:600;text-align:center;color:#1e3b4f;padding:8px;word-break:break-word}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option-btn{background:#fff;border-radius:30px;padding:16px 10px;font-size:1.2rem;font-weight:500;text-align:center;box-shadow:0 4px 0 #d9cbbc,0 4px 12px #0000000f;transition:.1s;border:2px solid #f0e3d6;cursor:pointer;touch-action:manipulation;color:#1e3b4f;word-break:break-word}
+.option-btn.correct{background:#b1e0b8;border-color:#5daa67;box-shadow:0 4px 0 #3f8549;color:#143b1d}
+.option-btn.wrong{background:#f9c5c5;border-color:#e08080;box-shadow:0 4px 0 #b85a5a;color:#5e1f1f}
+.option-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d9cbbc}
+.feedback{font-size:1.2rem;font-weight:600;text-align:center;padding:10px;border-radius:30px;background:#ffffffd0;color:#1e3b4f;min-height:3rem}
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{aspect-ratio:1/1;background:#ffdbb5;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:600;color:#2d2a22;box-shadow:0 6px 0 #c29a6b,0 4px 10px #0000001a;cursor:pointer;transition:.15s;border:2px solid #ffeacb;user-select:none}
+.card.matched{background:#b1e0b8;box-shadow:0 4px 0 #6f9e79;border-color:#a2d4a9;cursor:default;color:#143b1d}
+.card.flipped{background:#fff;box-shadow:0 4px 0 #d9cbbc}
+.tf-buttons{display:flex;gap:20px;justify-content:center}
+.tf-buttons .btn{flex:1;font-size:1.5rem;padding:20px 10px}
+.sort-items{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}
+.sort-item{background:#fef3e6;border-radius:40px;padding:14px 20px;font-size:1.2rem;font-weight:500;box-shadow:0 4px 0 #d9cbbc;cursor:pointer;border:2px solid #fff;transition:.1s;user-select:none}
+.sort-item.selected{background:#ffd9b0;border-color:#d18d4a;transform:scale(1.02)}
+.sort-categories{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.category-btn{flex:1;min-width:120px;background:#cbdae6;border-radius:30px;padding:16px;text-align:center;font-weight:600;font-size:1.2rem;box-shadow:0 6px 0 #99aebd;border:2px solid #fff;cursor:pointer}
+.score-badge{align-self:flex-end;background:#ffb882;padding:6px 18px;border-radius:40px;font-weight:600;color:#2d2a22;font-size:1.1rem;box-shadow:0 2px 10px #0000000f;border:1px solid #ffdbb5}
+.parents-text{font-size:1.1rem;line-height:1.5;padding:12px;background:#ffffffc0;border-radius:30px;list-style:none}
+.parents-text li{margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+.parents-text li::before{content:"💡";font-size:1.3rem}
+.memory-seq-item{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 0 #00000022;border:2px solid #fff;transition:.2s;user-select:none;cursor:pointer}
+.memory-choice-btn{width:64px;height:64px;border-radius:16px;border:2px solid #fff;box-shadow:0 4px 0 #00000022;cursor:pointer;transition:.1s}
+.memory-choice-btn:active{transform:translateY(2px)}
+@media(max-width:500px){.app-container{padding:16px 12px 24px;border-radius:32px}h2{font-size:1.5rem}.btn-menu{font-size:1.1rem;padding:14px 12px 14px 20px}.options-grid{grid-template-columns:1fr}.cards-grid{grid-template-columns:repeat(4,1fr);gap:6px}.card{font-size:1.5rem;border-radius:16px}.question-text{font-size:1.3rem}.option-btn{font-size:1rem;padding:12px 8px}.tf-buttons .btn{font-size:1.2rem;padding:14px 6px}.sort-item{font-size:1rem;padding:10px 14px}.category-btn{font-size:1rem;padding:12px}.memory-seq-item,.memory-choice-btn{width:50px;height:50px;font-size:1.2rem}}
+@media(max-width:380px){.cards-grid{grid-template-columns:repeat(4,1fr);gap:4px}.card{font-size:1.3rem}.nav-row .btn{flex:1 1 100%}}
+.card,.option-btn,.btn,.sort-item,.category-btn,.memory-choice-btn{-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<div class="app-container">
+<div id="screen-menu" class="screen active">
+<h1 style="text-align:center;font-size:2rem;color:#1e3b4f">🎮 Развивающие игры<br><span style="font-size:1.2rem;font-weight:400">4 класс</span></h1>
+<button class="btn btn-menu" data-game="parents"><span class="btn-icon">👨‍👩‍👧</span> Для родителей</button>
+<button class="btn btn-menu" data-game="quiz"><span class="btn-icon">🧠</span> Викторина</button>
+<button class="btn btn-menu" data-game="pairs"><span class="btn-icon">🃏</span> Найди пару</button>
+<button class="btn btn-menu" data-game="sort"><span class="btn-icon">📦</span> Сортировка</button>
+<button class="btn btn-menu" data-game="truefalse"><span class="btn-icon">✅</span> Верно/Неверно</button>
+<button class="btn btn-menu" data-game="memory"><span class="btn-icon">👀</span> Запомни последовательность</button>
+</div>
+<div id="screen-parents" class="screen">
+<h2>👨‍👩‍👧 Родителям</h2>
+<ul class="parents-text">
+<li>Откройте файл в любом браузере (Chrome, Safari, Firefox).</li>
+<li>Проходите игры вместе с ребёнком, но не подсказывайте сразу — дайте подумать.</li>
+<li>Хвалите за попытки и старание, а не только за правильные ответы.</li>
+<li>В конце каждой игры есть итог. Обсудите, что было интересно, а что показалось сложным.</li>
+<li>Игры можно проходить заново — нажимайте «Заново» или возвращайтесь в меню.</li>
+</ul>
+<button class="btn btn-secondary" data-back>← Назад в меню</button>
+</div>
+<div id="screen-quiz" class="screen">
+<h2>🧠 Викторина</h2>
+<div class="game-area">
+<div class="score-badge" id="quiz-score">Правильно: 0</div>
+<div class="question-text" id="quiz-question">Вопрос</div>
+<div class="options-grid" id="quiz-options"></div>
+<div class="feedback" id="quiz-feedback"></div>
+</div>
+<div class="nav-row">
+<button class="btn btn-secondary" data-back>← В меню</button>
+<button class="btn btn-primary" id="quiz-next" disabled>Далее →</button>
+<button class="btn btn-secondary" id="quiz-restart">Заново</button>
+</div>
+</div>
+<div id="screen-pairs" class="screen">
+<h2>🃏 Найди пару</h2>
+<div class="game-area">
+<div class="score-badge" id="pairs-score">Найдено пар: 0 / 6</div>
+<div class="cards-grid" id="pairs-grid"></div>
+<div class="feedback" id="pairs-feedback"></div>
+</div>
+<div class="nav-row">
+<button class="btn btn-secondary" data-back>← В меню</button>
+<button class="btn btn-secondary" id="pairs-restart">Заново</button>
+</div>
+</div>
+<div id="screen-sort" class="screen">
+<h2>📦 Сортировка</h2>
+<div class="game-area">
+<div class="score-badge" id="sort-score">Разложено: 0 / 6</div>
+<div style="text-align:center;font-size:1.2rem">Выбери предмет, затем категорию</div>
+<div class="sort-items" id="sort-items"></div>
+<div class="sort-categories" id="sort-categories">
+<button class="category-btn" data-cat="fruit">🍎 Фрукты</button>
+<button class="category-btn" data-cat="veg">🥕 Овощи</button>
+</div>
+<div class="feedback" id="sort-feedback"></div>
+</div>
+<div class="nav-row">
+<button class="btn btn-secondary" data-back>← В меню</button>
+<button class="btn btn-secondary" id="sort-restart">Заново</button>
+</div>
+</div>
+<div id="screen-truefalse" class="screen">
+<h2>✅ Верно/Неверно</h2>
+<div class="game-area">
+<div class="score-badge" id="tf-score">Правильно: 0</div>
+<div class="question-text" id="tf-question">Утверждение</div>
+<div class="tf-buttons">
+<button class="btn btn-success" id="tf-true">Верно 👍</button>
+<button class="btn btn-secondary" id="tf-false">Неверно 👎</button>
+</div>
+<div class="feedback" id="tf-feedback"></div>
+</div>
+<div class="nav-row">
+<button class="btn btn-secondary" data-back>← В меню</button>
+<button class="btn btn-primary" id="tf-next" disabled>Далее →</button>
+<button class="btn btn-secondary" id="tf-restart">Заново</button>
+</div>
+</div>
+<div id="screen-memory" class="screen">
+<h2>👀 Запомни последовательность</h2>
+<div class="game-area">
+<div class="score-badge" id="memory-score">Раунд: 1 / 5</div>
+<div class="question-text" id="memory-instruction">Нажми «Показать» и запомни цвета</div>
+<div id="memory-sequence" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:70px;margin:10px 0"></div>
+<div id="memory-choices" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"></div>
+<div class="feedback" id="memory-feedback"></div>
+</div>
+<div class="nav-row">
+<button class="btn btn-secondary" data-back>← В меню</button>
+<button class="btn btn-primary" id="memory-show">Показать</button>
+<button class="btn btn-primary" id="memory-next" disabled>Далее →</button>
+<button class="btn btn-secondary" id="memory-restart">Заново</button>
+</div>
+</div>
+<div id="screen-final" class="screen">
+<h2>🎉 Игра завершена!</h2>
+<div class="game-area" style="text-align:center;gap:12px">
+<div id="final-message" style="font-size:1.6rem;font-weight:600"></div>
+<div id="final-details" style="font-size:1.2rem"></div>
+</div>
+<div class="nav-row">
+<button class="btn btn-primary" id="final-restart">Пройти заново</button>
+<button class="btn btn-secondary" data-back>← В меню</button>
+</div>
+</div>
+</div>
+<div class="signature">Неделько О.А.</div>
+<script>
+(function(){
+"use strict";
+var screens={menu:document.getElementById('screen-menu'),parents:document.getElementById('screen-parents'),quiz:document.getElementById('screen-quiz'),pairs:document.getElementById('screen-pairs'),sort:document.getElementById('screen-sort'),truefalse:document.getElementById('screen-truefalse'),memory:document.getElementById('screen-memory'),final:document.getElementById('screen-final')};
+var finalRestartCallback=null;
+function showScreen(name){for(var k in screens){if(screens[k])screens[k].classList.remove('active');}if(screens[name])screens[name].classList.add('active');if(name==='quiz')initQuiz();if(name==='pairs')initPairs();if(name==='sort')initSort();if(name==='truefalse')initTrueFalse();if(name==='memory')initMemory();}
+var backs=document.querySelectorAll('[data-back]');for(var i=0;i<backs.length;i++){backs[i].addEventListener('click',function(){showScreen('menu');});}
+var menuBtns=document.querySelectorAll('[data-game]');for(var j=0;j<menuBtns.length;j++){menuBtns[j].addEventListener('click',function(){showScreen(this.getAttribute('data-game'));});}
+function showFinal(title,details,restartFn){document.getElementById('final-message').textContent=title;document.getElementById('final-details').textContent=details;finalRestartCallback=restartFn;showScreen('final');}
+document.getElementById('final-restart').addEventListener('click',function(){if(finalRestartCallback)finalRestartCallback();});
+var quizData=[{q:'Сколько будет 7 × 8?',options:['54','56','64','48'],correct:1},{q:'Какая планета самая большая в Солнечной системе?',options:['Земля','Сатурн','Юпитер','Нептун'],correct:2},{q:'Что означает слово «атмосфера»?',options:['Водная оболочка','Воздушная оболочка','Твёрдая оболочка','Ледяная оболочка'],correct:1},{q:'Сколько сантиметров в одном метре?',options:['10','100','1000','10000'],correct:1},{q:'Кто написал сказку «Золушка»?',options:['Братья Гримм','Шарль Перро','А.С. Пушкин','Х.К. Андерсен'],correct:1}];
+var quizIndex=0,quizScore=0,quizAnswered=false,quizQuestionEl=document.getElementById('quiz-question'),quizOptionsEl=document.getElementById('quiz-options'),quizFeedbackEl=document.getElementById('quiz-feedback'),quizScoreEl=document.getElementById('quiz-score'),quizNextBtn=document.getElementById('quiz-next');
+function renderQuizQuestion(){quizAnswered=false;quizNextBtn.disabled=true;var item=quizData[quizIndex];quizQuestionEl.textContent=item.q;quizOptionsEl.innerHTML='';item.options.forEach(function(opt,idx){var btn=document.createElement('button');btn.className='option-btn';btn.textContent=opt;btn.addEventListener('click',function(){answerQuiz(idx);});quizOptionsEl.appendChild(btn);});quizFeedbackEl.textContent='';quizScoreEl.textContent='Правильно: '+quizScore;}
+function answerQuiz(selectedIdx){if(quizAnswered)return;quizAnswered=true;var item=quizData[quizIndex],buttons=quizOptionsEl.querySelectorAll('.option-btn');for(var i=0;i<buttons.length;i++){if(i===item.correct)buttons[i].classList.add('correct');else if(i===selectedIdx)buttons[i].classList.add('wrong');}if(selectedIdx===item.correct){quizScore++;quizFeedbackEl.textContent='✅ Верно! Молодец!';}else{quizFeedbackEl.textContent='❌ Неверно, но ты старался!';}quizScoreEl.textContent='Правильно: '+quizScore;quizNextBtn.disabled=false;}
+quizNextBtn.addEventListener('click',function(){if(quizIndex<quizData.length-1){quizIndex++;renderQuizQuestion();}else{showFinal('Викторина: '+quizScore+' из '+quizData.length,'Ты ответил правильно на '+quizScore+' вопросов!',initQuiz);}});
+document.getElementById('quiz-restart').addEventListener('click',function(){quizIndex=0;quizScore=0;renderQuizQuestion();});function initQuiz(){quizIndex=0;quizScore=0;renderQuizQuestion();}
+var pairsEmojis=['🍎','🍌','🍇','🍒','🍓','🍉'],pairsFlipped=[],pairsMatched=0,pairsLock=false,pairsGrid=document.getElementById('pairs-grid'),pairsScoreEl=document.getElementById('pairs-score'),pairsFeedbackEl=document.getElementById('pairs-feedback');
+function initPairs(){pairsFlipped=[];pairsMatched=0;pairsLock=false;pairsScoreEl.textContent='Найдено пар: 0 / 6';pairsFeedbackEl.textContent='';var deck=pairsEmojis.concat(pairsEmojis);for(var i=deck.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),tmp=deck[i];deck[i]=deck[k];deck[k]=tmp;}pairsGrid.innerHTML='';deck.forEach(function(emoji,idx){var card=document.createElement('div');card.className='card';card.setAttribute('data-emoji',emoji);card.textContent='?';card.addEventListener('click',function(){flipCard(idx);});pairsGrid.appendChild(card);});}
+function flipCard(idx){if(pairsLock)return;var card=pairsGrid.children[idx];if(card.classList.contains('matched')||card.classList.contains('flipped'))return;card.classList.add('flipped');card.textContent=card.getAttribute('data-emoji');pairsFlipped.push(idx);if(pairsFlipped.length===2){pairsLock=true;var i1=pairsFlipped[0],i2=pairsFlipped[1],c1=pairsGrid.children[i1],c2=pairsGrid.children[i2];if(c1.getAttribute('data-emoji')===c2.getAttribute('data-emoji')){c1.classList.add('matched');c2.classList.add('matched');pairsMatched++;pairsScoreEl.textContent='Найдено пар: '+pairsMatched+' / 6';pairsFlipped=[];pairsLock=false;pairsFeedbackEl.textContent=pairsMatched===6?'🎉 Все пары найдены! Отлично!':'✅ Пара найдена!';if(pairsMatched===6)setTimeout(function(){showFinal('Найди пару: 6 из 6','Ты нашёл все пары! Супер!',initPairs);},600);}else{pairsFeedbackEl.textContent='❌ Не пара, попробуй ещё';setTimeout(function(){c1.classList.remove('flipped');c2.classList.remove('flipped');c1.textContent='?';c2.textContent='?';pairsFlipped=[];pairsLock=false;},700);}}}
+document.getElementById('pairs-restart').addEventListener('click',initPairs);
+var sortItemsData=[{name:'🍎 Яблоко',cat:'fruit'},{name:'🥕 Морковь',cat:'veg'},{name:'🍌 Банан',cat:'fruit'},{name:'🥒 Огурец',cat:'veg'},{name:'🍇 Виноград',cat:'fruit'},{name:'🥦 Брокколи',cat:'veg'}],sortSelectedItem=null,sortPlaced=0,sortRemaining=[],sortItemsEl=document.getElementById('sort-items'),sortScoreEl=document.getElementById('sort-score'),sortFeedbackEl=document.getElementById('sort-feedback');
+function initSort(){sortSelectedItem=null;sortPlaced=0;sortScoreEl.textContent='Разложено: 0 / 6';sortFeedbackEl.textContent='';sortRemaining=sortItemsData.slice().sort(function(){return Math.random()-0.5;});renderSortItems();}
+function renderSortItems(){sortItemsEl.innerHTML='';sortRemaining.forEach(function(item,idx){var div=document.createElement('div');div.className='sort-item';div.textContent=item.name;div.addEventListener('click',function(){var all=document.querySelectorAll('.sort-item');for(var i=0;i<all.length;i++)all[i].classList.remove('selected');div.classList.add('selected');sortSelectedItem={item:item,idx:idx};});sortItemsEl.appendChild(div);});}
+var catBtns=document.querySelectorAll('.category-btn');for(var c=0;c<catBtns.length;c++){catBtns[c].addEventListener('click',function(){if(!sortSelectedItem){sortFeedbackEl.textContent='Сначала выбери предмет!';return;}var chosenCat=this.getAttribute('data-cat'),item=sortSelectedItem.item,idx=sortSelectedItem.idx;if(item.cat===chosenCat){sortRemaining.splice(idx,1);sortPlaced++;sortScoreEl.textContent='Разложено: '+sortPlaced+' / 6';sortFeedbackEl.textContent='✅ Верно!';sortSelectedItem=null;renderSortItems();if(sortPlaced===6){sortFeedbackEl.textContent='🎉 Всё разложено правильно! Умница!';setTimeout(function(){showFinal('Сортировка: 6 из 6','Ты правильно разложил все предметы!',initSort);},600);}}else{sortFeedbackEl.textContent='❌ Не та категория, подумай ещё';}});}
+document.getElementById('sort-restart').addEventListener('click',initSort);
+var tfData=[{statement:'Волга — самая длинная река в России.',correct:true},{statement:'Пингвины умеют летать.',correct:false},{statement:'В одном часе 100 минут.',correct:false},{statement:'Столица России — Москва.',correct:true},{statement:'У квадрата все стороны равны.',correct:true}],tfIndex=0,tfScore=0,tfAnswered=false,tfQuestionEl=document.getElementById('tf-question'),tfFeedbackEl=document.getElementById('tf-feedback'),tfScoreEl=document.getElementById('tf-score'),tfNextBtn=document.getElementById('tf-next');
+function renderTFQuestion(){tfAnswered=false;tfNextBtn.disabled=true;tfQuestionEl.textContent=tfData[tfIndex].statement;tfFeedbackEl.textContent='';tfScoreEl.textContent='Правильно: '+tfScore;}
+function answerTF(userAnswer){if(tfAnswered)return;tfAnswered=true;var correct=tfData[tfIndex].correct;if(userAnswer===correct){tfScore++;tfFeedbackEl.textContent='✅ Верно!';}else{tfFeedbackEl.textContent='❌ Неверно, правильный ответ: '+(correct?'Верно':'Неверно');}tfScoreEl.textContent='Правильно: '+tfScore;tfNextBtn.disabled=false;}
+document.getElementById('tf-true').addEventListener('click',function(){answerTF(true);});document.getElementById('tf-false').addEventListener('click',function(){answerTF(false);});tfNextBtn.addEventListener('click',function(){if(tfIndex<tfData.length-1){tfIndex++;renderTFQuestion();}else{showFinal('Верно/Неверно: '+tfScore+' из '+tfData.length,'Правильных ответов: '+tfScore,initTrueFalse);}});document.getElementById('tf-restart').addEventListener('click',function(){tfIndex=0;tfScore=0;renderTFQuestion();});function initTrueFalse(){tfIndex=0;tfScore=0;renderTFQuestion();}
+var memoryColors=['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22'],memoryRound=1,memoryCorrect=0,memorySequence=[],memoryInput=[],memoryCanClick=false,memorySeqEl=document.getElementById('memory-sequence'),memoryChoicesEl=document.getElementById('memory-choices'),memoryScoreEl=document.getElementById('memory-score'),memoryInstructionEl=document.getElementById('memory-instruction'),memoryFeedbackEl=document.getElementById('memory-feedback'),memoryShowBtn=document.getElementById('memory-show'),memoryNextBtn=document.getElementById('memory-next');
+function initMemory(){memoryRound=1;memoryCorrect=0;memoryScoreEl.textContent='Раунд: 1 / 5';startMemoryRound();}
+function startMemoryRound(){memorySequence=[];memoryInput=[];memoryCanClick=false;memorySeqEl.innerHTML='';memoryChoicesEl.innerHTML='';memoryFeedbackEl.textContent='';memoryNextBtn.disabled=true;memoryShowBtn.disabled=false;memoryInstructionEl.textContent='Нажми «Показать» и запомни цвета (раунд '+memoryRound+')';var len=2+memoryRound;for(var i=0;i<len;i++)memorySequence.push(memoryColors[Math.floor(Math.random()*memoryColors.length)]);for(var s=0;s<len;s++){var sq=document.createElement('div');sq.className='memory-seq-item';sq.style.background='#e8e0d5';memorySeqEl.appendChild(sq);}memoryColors.forEach(function(color){var b=document.createElement('div');b.className='memory-choice-btn';b.style.background=color;b.addEventListener('click',function(){memoryChoose(color);});memoryChoicesEl.appendChild(b);});}
+memoryShowBtn.addEventListener('click',function(){memoryShowBtn.disabled=true;memoryInstructionEl.textContent='Запоминай...';var items=memorySeqEl.children,i=0;function showNext(){if(i>=memorySequence.length){for(var k=0;k<items.length;k++)items[k].style.background='#e8e0d5';memoryInstructionEl.textContent='Теперь повтори последовательность!';memoryCanClick=true;memoryInput=[];return;}items[i].style.background=memorySequence[i];setTimeout(function(){items[i].style.background='#e8e0d5';i++;setTimeout(showNext,200);},600);}showNext();});
+function memoryChoose(color){if(!memoryCanClick)return;memoryInput.push(color);var pos=memoryInput.length-1,items=memorySeqEl.children;items[pos].style.background=color;if(memorySequence[pos]!==color){memoryCanClick=false;memoryFeedbackEl.textContent='❌ Ошибка! Правильная последовательность была:';for(var k=0;k<memorySequence.length;k++)items[k].style.background=memorySequence[k];memoryNextBtn.disabled=false;memoryShowBtn.disabled=true;return;}if(memoryInput.length===memorySequence.length){memoryCanClick=false;memoryCorrect++;memoryFeedbackEl.textContent='✅ Молодец! Последовательность верна!';memoryNextBtn.disabled=false;memoryShowBtn.disabled=true;}}
+memoryNextBtn.addEventListener('click',function(){if(memoryRound<5){memoryRound++;memoryScoreEl.textContent='Раунд: '+memoryRound+' / 5';startMemoryRound();}else{showFinal('Запомни последовательность: '+memoryCorrect+' из 5','Ты справился с '+memoryCorrect+' раундами!',initMemory);}});document.getElementById('memory-restart').addEventListener('click',initMemory);showScreen('menu');
+})();
+</script>
+</body>
+</html>
